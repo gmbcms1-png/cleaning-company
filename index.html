@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cleaning Company | Professional Cleaning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 3.1 Navigation -->
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sparkle-icon"><path d="M12 3v18"/><path d="m3 12 18 0"/><path d="m8.5 8.5 7 7"/><path d="m15.5 8.5-7 7"/></svg>
+        <span>Cleaning Company</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v0"/><path d="M4 6v0"/><path d="M4 18v0"/><path d="m10 12 10 0"/><path d="m10 6 10 0"/><path d="m10 18 10 0"/></svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="btn btn-primary nav-book-btn">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 3.2 Hero Section -->
+  <section id="hero" class="hero-split">
+    <!-- background decorative elements -->
+    <div class="hero-bg-shape"></div>
+    <div class="hero-bg-shape hero-bg-shape-2"></div>
+    
+    <div class="hero-container">
+      <div class="hero-content">
+        <span class="eyebrow">Your City's #1 Rated Cleaning Service</span>
+        <h1>Your Home, <span class="spotless-em">Spotless.</span></h1>
+        <p>Trusted by 2,000+ families across the city. Eco-friendly products, background-checked professionals, 100% satisfaction guaranteed.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Book a Clean &rarr;</a>
+          <a href="#gallery" class="btn btn-ghost">See Our Work</a>
+        </div>
+        <div class="hero-trust-bar">
+          <span class="trust-item">⭐ 4.9/5 on Google</span>
+          <span class="trust-item">✓ Insured & Bonded</span>
+          <span class="trust-item">🌿 Eco Products</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-wrapper">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=800&auto=format&fit=crop" alt="Professional cleaning service" class="main-hero-img" loading="eager">
+          <div class="floating-badge">
+            <div class="badge-icon">✨</div>
+            <div class="badge-text">
+              <strong>100%</strong>
+              <span>Satisfaction Guaranteed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-container about-layout">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" alt="Our cleaning team at work" loading="lazy">
+      </div>
+      <div class="about-content">
+        <h2>About Cleaning Company</h2>
+        <p>Cleaning Company started in 2016 with one van, two people, and a simple belief: everyone deserves to come home to a clean space. Today, our team of 12 certified cleaners serves hundreds of families and businesses — using only EPA-certified, non-toxic products that are safe for kids and pets.</p>
+        
+        <div class="about-stats">
+          <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Years Serving You</span></div>
+          <div class="stat"><span class="stat-num">2,400+</span><span class="stat-label">Homes Cleaned</span></div>
+          <div class="stat"><span class="stat-num">12</span><span class="stat-label">Team Members</span></div>
+          <div class="stat"><span class="stat-num">99%</span><span class="stat-label">Satisfaction Rate</span></div>
+        </div>
+        
+        <h3>Our Promise</h3>
+        <ul class="promise-list">
+          <li>🌿 EPA-certified, eco-friendly products</li>
+          <li>✓ Fully background-checked & insured staff</li>
+          <li>💯 100% Satisfaction Guarantee. If you're not satisfied, we'll re-clean for free. No questions asked.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-container">
+      <h2>Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">🏠</div>
+          <h3>Standard Clean</h3>
+          <p class="service-price">From $89</p>
+          <p>Regular maintenance cleaning to keep your home fresh and tidy.</p>
+          <a href="#contact" class="text-link">Learn More &rarr;</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">🧹</div>
+          <h3>Deep Clean</h3>
+          <p class="service-price">From $149</p>
+          <p>Thorough top-to-bottom cleaning including baseboards and inside appliances.</p>
+          <a href="#contact" class="text-link">Learn More &rarr;</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">📦</div>
+          <h3>Move In/Out</h3>
+          <p class="service-price">From $199</p>
+          <p>Detailed cleaning to ensure the property is perfectly ready for the next occupant.</p>
+          <a href="#contact" class="text-link">Learn More &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-container">
+      <h2>See Our Work</h2>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Populated by main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Overlay -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Image lightbox" style="display: none;">
+    <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Gallery Image">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <section id="reviews">
+    <div class="section-container">
+      <h2>What Our Clients Say</h2>
+      <div class="reviews-carousel">
+        <div class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>"They transformed our kitchen — absolutely immaculate. Will book every month!"</blockquote>
+          <div class="reviewer">
+            <img src="https://ui-avatars.com/api/?name=Sarah+M&background=1A6B5A&color=fff" alt="Avatar of Sarah M." loading="lazy">
+            <div class="reviewer-info">
+              <strong>Sarah M.</strong>
+              <span>Verified Google Review · March 2024</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>"Professional, punctual, and the house smells amazing. The deep clean was worth every penny."</blockquote>
+          <div class="reviewer">
+            <img src="https://ui-avatars.com/api/?name=David+L&background=1A6B5A&color=fff" alt="Avatar of David L." loading="lazy">
+            <div class="reviewer-info">
+              <strong>David L.</strong>
+              <span>Verified Google Review · Feb 2024</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <blockquote>"I love coming home after Cleaning Company has been here. Their attention to detail is unmatched."</blockquote>
+          <div class="reviewer">
+            <img src="https://ui-avatars.com/api/?name=Emily+R&background=1A6B5A&color=fff" alt="Avatar of Emily R." loading="lazy">
+            <div class="reviewer-info">
+              <strong>Emily R.</strong>
+              <span>Verified Google Review · Jan 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-footer">
+        <a href="#" class="text-link">Read all 200+ reviews on Google &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+    <!-- 3.7 Contact & Booking Section -->
+  <section id="contact">
+    <div class="section-container">
+      <div class="contact-card">
+        <!-- Left Side: Contact Info -->
+        <div class="contact-card-info">
+          <h2>Get in Touch</h2>
+          <p class="contact-subtitle">We'd love to hear from you. Our friendly team is always here to chat and help you book the perfect clean.</p>
+          
+          <div class="contact-methods">
+            <div class="contact-method">
+              <div class="cm-icon">📍</div>
+              <div class="cm-text">
+                <strong>Office</strong>
+                <span>123 Demo Street, Sample City, ST 12345</span>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="cm-icon">📞</div>
+              <div class="cm-text">
+                <strong>Phone</strong>
+                <span><a href="tel:1234567890">(123) 456-7890</a></span>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="cm-icon">📧</div>
+              <div class="cm-text">
+                <strong>Email</strong>
+                <span><a href="mailto:contact@cleaningcompany.demo">contact@cleaningcompany.demo</a></span>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="cm-icon">🕐</div>
+              <div class="cm-text">
+                <strong>Hours</strong>
+                <span>Mon–Sat: 7am – 7pm | Sun: Closed</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="contact-socials">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Google Maps</a>
+          </div>
+          
+          <div class="contact-decor-circle"></div>
+        </div>
+
+        <!-- Right Side: Booking Form -->
+        <div class="contact-card-form">
+          <h2>Book a Clean</h2>
+          <p class="booking-subtitle">Fill out the form below and we'll confirm your booking within 2 hours.</p>
+          
+          <div id="bookingStatus" aria-live="polite" class="booking-status"></div>
+
+          <form id="bookingForm" class="booking-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" required minlength="2">
+            <div class="error-msg"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required>
+            <div class="error-msg"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" required pattern="^\s*(?:\+?(\d{1,3}))?[-. (]*(\d{3})[-. )]*(\d{3})[-. ]*(\d{4})(?: *x(\d+))?\s*$" placeholder="e.g. 1234567890">
+            <div class="error-msg"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="service">Service Type <span class="req">*</span></label>
+            <select id="service" name="service" required>
+              <option value="">Select a service...</option>
+              <option value="Standard">Standard Clean</option>
+              <option value="Deep">Deep Clean</option>
+              <option value="Move In-Out">Move In/Out</option>
+              <option value="Custom">Custom</option>
+            </select>
+            <div class="error-msg"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="size">Property Size <span class="req">*</span></label>
+            <select id="size" name="size" required>
+              <option value="">Select size...</option>
+              <option value="Studio">Studio</option>
+              <option value="1BR">1 Bedroom</option>
+              <option value="2BR">2 Bedrooms</option>
+              <option value="3BR">3 Bedrooms</option>
+              <option value="4BR+">4+ Bedrooms</option>
+              <option value="Commercial">Commercial</option>
+            </select>
+            <div class="error-msg"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="date">Preferred Date <span class="req">*</span></label>
+            <input type="date" id="date" name="date" required>
+            <div class="error-msg"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="time_slot">Preferred Time <span class="req">*</span></label>
+            <select id="time_slot" name="time_slot" required>
+              <option value="">Select time...</option>
+              <option value="Morning">Morning (8am - 12pm)</option>
+              <option value="Afternoon">Afternoon (12pm - 5pm)</option>
+              <option value="Evening">Evening (5pm - 8pm)</option>
+            </select>
+            <div class="error-msg"></div>
+          </div>
+          
+          <div class="form-group full-width">
+            <label for="notes">Special Instructions</label>
+            <textarea id="notes" name="notes" maxlength="500" rows="3"></textarea>
+            <div class="error-msg"></div>
+          </div>
+          
+          <div class="form-group full-width">
+            <label for="source">How did you hear about us?</label>
+            <select id="source" name="source">
+              <option value="">Select...</option>
+              <option value="Google">Google Search</option>
+              <option value="Referral">Friend/Family</option>
+              <option value="Social">Social Media</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group full-width">
+            <button type="submit" class="btn btn-primary submit-btn">
+              <span class="btn-text">Submit Booking</span>
+              <span class="spinner" style="display: none;">⌛</span>
+            </button>
+          </div>
+        </form>
+        </div>
+      </div>
+      
+      <div class="contact-map-full">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2887.268579979708!2d-79.3903332!3d43.642566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b34d7bb47875b%3A0x89e219ba04f79883!2sCN%20Tower!5e0!3m2!1sen!2sca!4v1612198031548!5m2!1sen!2sca" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" title="Location map"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.9 Footer -->
+  <footer>
+    <div class="section-container footer-content">
+      <div class="footer-left">
+        <a href="#" class="logo footer-logo">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sparkle-icon"><path d="M12 3v18"/><path d="m3 12 18 0"/><path d="m8.5 8.5 7 7"/><path d="m15.5 8.5-7 7"/></svg>
+          <span>Cleaning Company</span>
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-right">
+        <p>&copy; 2024 Cleaning Company &middot; <a href="#">Privacy Policy</a> &middot; <a href="#">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

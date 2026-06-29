@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cleaning-company-website
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: DB_PATH
+        value: /data/bookings.db
+      - key: ADMIN_TOKEN
+        generateValue: true
+    disk:
+      name: sqlite-data
+      mountPath: /data
+      sizeGB: 1
