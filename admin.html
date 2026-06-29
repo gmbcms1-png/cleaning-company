@@ -156,72 +156,47 @@
     async function verifyToken(token) {
       document.getElementById('loginBtn').disabled = true;
       document.getElementById('loginError').textContent = '';
-      try {
-        const res = await fetch('/api/bookings?limit=1', {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        if (res.ok) {
+      
+      // For demo, accept any token
+      setTimeout(() => {
           sessionStorage.setItem('adminToken', token);
           document.getElementById('loginSection').style.display = 'none';
           document.getElementById('dashboardSection').style.display = 'block';
           fetchBookings();
-        } else {
-          document.getElementById('loginError').textContent = 'Invalid token';
-          sessionStorage.removeItem('adminToken');
-        }
-      } catch (err) {
-        document.getElementById('loginError').textContent = 'Network error';
-      } finally {
-        document.getElementById('loginBtn').disabled = false;
-      }
+          document.getElementById('loginBtn').disabled = false;
+      }, 500);
     }
 
     async function fetchBookings() {
-      const token = sessionStorage.getItem('adminToken');
       const status = document.getElementById('statusFilter').value;
       const date = document.getElementById('dateFilter').value;
       
-      let url = '/api/bookings?limit=100';
-      if (status) url += `&status=${status}`;
-      if (date) url += `&date=${date}`;
-
-      try {
-        const res = await fetch(url, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        if (res.ok) {
-          const data = await res.json();
-          bookings = data.bookings;
-          renderTable();
-          updateSummaryCards();
-        } else if (res.status === 401) {
-          sessionStorage.removeItem('adminToken');
-          location.reload();
-        }
-      } catch (err) {
-        console.error(err);
+      let allBookings = JSON.parse(localStorage.getItem('cleaning_bookings') || '[]');
+      
+      // sort desc by created_at
+      allBookings.sort((a,b) => new Date(b.created_at) - new Date(a.created_at));
+      
+      if (status) {
+          allBookings = allBookings.filter(b => b.status === status);
       }
+      if (date) {
+          allBookings = allBookings.filter(b => b.date === date);
+      }
+
+      bookings = allBookings;
+      renderTable();
+      updateSummaryCards();
     }
 
     async function updateSummaryCards() {
-        const token = sessionStorage.getItem('adminToken');
-        try {
-            const res = await fetch('/api/bookings?limit=1000', {
-              headers: { Authorization: `Bearer ${token}` }
-            });
-            if (res.ok) {
-                const data = await res.json();
-                const allBookings = data.bookings;
-                document.getElementById('totalCount').textContent = allBookings.length;
-                document.getElementById('pendingCount').textContent = allBookings.filter(b => b.status === 'pending').length;
-                
-                // This week logic
-                const now = new Date();
-                const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
-                const thisWeekCount = allBookings.filter(b => new Date(b.created_at) > oneWeekAgo).length;
-                document.getElementById('weekCount').textContent = thisWeekCount;
-            }
-        } catch (e) { console.error(e); }
+        const allBookings = JSON.parse(localStorage.getItem('cleaning_bookings') || '[]');
+        document.getElementById('totalCount').textContent = allBookings.length;
+        document.getElementById('pendingCount').textContent = allBookings.filter(b => b.status === 'pending').length;
+        
+        const now = new Date();
+        const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+        const thisWeekCount = allBookings.filter(b => new Date(b.created_at) > oneWeekAgo).length;
+        document.getElementById('weekCount').textContent = thisWeekCount;
     }
 
     function renderTable() {
@@ -265,26 +240,15 @@
     }
 
     window.updateStatus = async function(id, status) {
-      const token = sessionStorage.getItem('adminToken');
-      try {
-        const res = await fetch(`/api/bookings/${id}`, {
-          method: 'PATCH',
-          headers: { 
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}` 
-          },
-          body: JSON.stringify({ status })
-        });
-        
-        if (res.ok) {
+      let allBookings = JSON.parse(localStorage.getItem('cleaning_bookings') || '[]');
+      const idx = allBookings.findIndex(b => b.id === id);
+      if (idx !== -1) {
+          allBookings[idx].status = status;
+          localStorage.setItem('cleaning_bookings', JSON.stringify(allBookings));
           updateSummaryCards();
-        } else {
+      } else {
           alert('Failed to update status');
-          fetchBookings(); // revert
-        }
-      } catch (err) {
-        alert('Network error');
-        fetchBookings(); // revert
+          fetchBookings();
       }
     }
   </script>
