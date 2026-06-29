@@ -5,7 +5,10 @@ const cors = require('cors');
 const path = require('path');
 
 const app = express();
-const dbPath = process.env.DB_PATH || path.join(__dirname, 'bookings.db');
+let dbPath = process.env.DB_PATH || path.join(__dirname, 'bookings.db');
+if (process.env.VERCEL) {
+  dbPath = '/tmp/bookings.db';
+}
 const db = new Database(dbPath);
 const PORT = process.env.PORT || 3000;
 
